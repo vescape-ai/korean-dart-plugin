@@ -4,7 +4,7 @@
     "korean-dart": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "korean-dart-mcp@0.10.3"],
+      "args": ["-y", "korean-dart-mcp@0.10.2"],
       "env": {
         "DART_API_KEY": "${DART_API_KEY}"
       }
