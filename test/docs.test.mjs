@@ -29,7 +29,8 @@ test("no tracked file holds a 40-character OpenDART-like key or an .env file", (
   for (const file of files) {
     assert.equal(/(^|\/)\.env/.test(file), false, file);
     if (file === "package-lock.json") continue;
-    const text = readFileSync(file, "utf8");
+    // 워크플로의 `uses: owner/action@<40자리 SHA>` 고정은 키가 아니다.
+    const text = readFileSync(file, "utf8").replace(/(uses:\s*\S+@)[0-9a-f]{40}/g, "$1<sha>");
     assert.equal(/\b[0-9a-f]{40}\b/i.test(text), false, `${file} looks like it contains a key`);
   }
 });

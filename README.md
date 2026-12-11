@@ -76,6 +76,14 @@
 4. 업스트림 LICENSE가 바뀌었으면 `NOTICE`를 다시 맞춥니다.
 5. `plugin.json`과 `.cursor-plugin/plugin.json`의 `version`을 올리고 PR을 엽니다.
 
+## 주간 자동 갱신 (초안 PR)
+
+`.github/workflows/upstream-sync.yml`이 매주 월요일 09:32(KST)에, 그리고 수동 실행(`workflow_dispatch`)으로 원본(npm `korean-dart-mcp`)을 확인합니다. 바뀌었으면 `upstream-sync/auto` 브랜치로 **초안 PR 하나**를 열거나 갱신하고, 가짜 키·목 데이터로 돌린 검증 결과를 PR 본문에 붙입니다. 자동으로 병합하지 않습니다.
+
+- 감지: npm 레지스트리 latest와 `mcp.json`에 고정된 버전을 비교합니다. 바뀌면 고정 버전 문자열(`mcp.json`, `NOTICE`, README, SKILL, 매니페스트 설명, `validate-plugin.mjs`)을 새 버전으로 바꾸고, `npm run handshake`(가짜 키로 `tools/list`)까지 검증합니다. 도구 개수가 바뀌면 handshake가 ❌로 알려 줍니다.
+- 수동 실행에서 `force`를 켜면 변화가 없어도 검증만 돌립니다(PR은 변경이 있을 때만 생깁니다).
+- 기본 토큰(`GITHUB_TOKEN`)으로 만든 PR은 다른 워크플로를 깨우지 않아 검증을 같은 워크플로 안에서 돌립니다. 이 PR에서 CI까지 돌리려면 저장소 시크릿 `UPSTREAM_SYNC_TOKEN`(PAT)을 넣습니다.
+
 ## 개발
 
 ```bash
