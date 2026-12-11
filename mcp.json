@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "korean-dart": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "korean-dart-mcp@0.10.3"],
+      "env": {
+        "DART_API_KEY": "${DART_API_KEY}"
+      }
+    }
+  }
+}

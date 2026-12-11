@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "korean-dart",
+  "version": "0.1.0",
+  "description": "chrisryugj/korean-dart-mcp(MIT, Chris Ryu)의 npm 패키지 korean-dart-mcp@0.10.3를 코드 수정 없이 감싼(wrap) 플러그인입니다. 각 사용자의 본인 OpenDART 인증키로 DART 공시 검색, 기업 개황, 재무제표, 임원 보수, 지분·최대주주 등을 조회합니다. 금융감독원·OpenDART와 제휴하거나 그들이 보증한 플러그인이 아닙니다.",
+  "author": {
+    "name": "Vescape",
+    "url": "https://github.com/vescape-ai/korean-dart-plugin"
+  },
+  "homepage": "https://github.com/vescape-ai/korean-dart-plugin",
+  "repository": "https://github.com/vescape-ai/korean-dart-plugin",
+  "license": "MIT",
+  "keywords": [
+    "dart",
+    "opendart",
+    "전자공시",
+    "공시",
+    "재무제표",
+    "korea"
+  ],
+  "extensions": {
+    "com.cursor.plugin": {
+      "displayName": "한국 DART 전자공시 (korean-dart-mcp wrap)",
+      "variables": {
+        "type": "object",
+        "properties": {
+          "DART_API_KEY": {
+            "type": "string",
+            "title": "OpenDART 인증키",
+            "description": "이 플러그인을 쓰는 쪽(개인 또는 팀 관리자)이 직접 넣는 OpenDART 인증키(40자). 비밀값입니다. 기본값이나 공용 키는 없습니다. https://opendart.fss.or.kr 에서 회원가입 후 「인증키 신청·관리」에서 무료로 발급하세요. 호출량은 이 키의 일일 한도에 잡힙니다.",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "DART_API_KEY"
+        ]
+      }
+    }
+  }
+}
