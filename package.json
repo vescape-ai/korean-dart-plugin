@@ -1,0 +1,19 @@
+{
+  "name": "korean-dart-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public Cursor/Agent plugin that wraps the npm package korean-dart-mcp (chrisryugj/korean-dart-mcp, MIT) for Korean DART disclosure lookups.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate-plugin.mjs",
+    "handshake": "node scripts/mcp-handshake.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}
