@@ -6,7 +6,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 const PLUGIN_SCHEMA_URL = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 const MCP_SCHEMA_URL = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
 export const UPSTREAM_PACKAGE = "korean-dart-mcp";
-export const UPSTREAM_VERSION = "0.10.3";
+export const UPSTREAM_VERSION = "0.10.11";
 export const DISPLAY_NAME = "한국 DART 전자공시 (korean-dart-mcp wrap)";
 
 async function loadSchema(url) {
