@@ -1,6 +1,6 @@
 {
   "name": "korean-dart-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Public Cursor/Agent plugin that wraps the npm package korean-dart-mcp (chrisryugj/korean-dart-mcp, MIT) for Korean DART disclosure lookups.",
   "type": "module",
