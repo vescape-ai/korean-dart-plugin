@@ -1,6 +1,6 @@
 # 한국 DART 전자공시 (korean-dart-mcp wrap)
 
-[chrisryugj/korean-dart-mcp](https://github.com/chrisryugj/korean-dart-mcp)(MIT, Chris Ryu)의 npm 패키지 [`korean-dart-mcp@0.10.3`](https://www.npmjs.com/package/korean-dart-mcp)를 코드 수정 없이 감싼 공개 Cursor/Agent 플러그인입니다. OpenDART 인증키로 DART 공시 검색·원문, 기업 개황, 재무제표, 임원 보수, 지분·최대주주, 주요사항보고서 등을 조회합니다.
+[chrisryugj/korean-dart-mcp](https://github.com/chrisryugj/korean-dart-mcp)(MIT, Chris Ryu)의 npm 패키지 [`korean-dart-mcp@0.10.11`](https://www.npmjs.com/package/korean-dart-mcp)를 코드 수정 없이 감싼 공개 Cursor/Agent 플러그인입니다. OpenDART 인증키로 DART 공시 검색·원문, 기업 개황, 재무제표, 임원 보수, 지분·최대주주, 주요사항보고서 등을 조회합니다.
 
 이 플러그인은 금융감독원·OpenDART와 제휴하거나 그들이 보증한 것이 아닙니다. 데이터 출처는 금융감독원 [OpenDART](https://opendart.fss.or.kr)입니다.
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | `plugin.json` | Agent Plugin 매니페스트([schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json)) |
 | `.cursor-plugin/plugin.json` | Cursor 매니페스트, `DART_API_KEY` 변수 선언 |
-| `mcp.json` | `npx -y korean-dart-mcp@0.10.3`을 stdio로 실행, `DART_API_KEY`만 넘김 |
+| `mcp.json` | `npx -y korean-dart-mcp@0.10.11`을 stdio로 실행, `DART_API_KEY`만 넘김 |
 | `skills/korean-dart/SKILL.md` | 언제 어떤 도구를 쓰는지, `resolve_corp_code` 먼저 |
 
 이 저장소에는 업스트림 코드를 복사하지 않습니다. 설치하면 클라이언트가 npm에서 고정 버전을 받아 실행합니다.
@@ -39,7 +39,7 @@
 - **네이티브 의존성이 있습니다.** `better-sqlite3`(회사 코드 색인), `kordoc`이 끌어오는 `onnxruntime-node`·`sharp`, `pdfjs-dist`의 `@napi-rs/canvas`. 보통 linux/macOS/Windows용 미리 빌드된 바이너리를 받지만, 맞는 바이너리가 없는 환경에서는 빌드 도구(python, C++ 컴파일러)가 필요할 수 있습니다.
 - **첫 실행이 느립니다.** npm 캐시가 비어 있으면 약 750MB(대부분 `onnxruntime-node`)를 받습니다. 측정해 보니 linux x64에서 약 10초, 캐시가 있으면 1초 안쪽이었습니다. 느린 회선에서는 첫 연결이 시간 초과될 수 있으니 한 번 더 연결해 보세요.
 - 업스트림은 회사 코드 색인을 `~/.korean-dart-mcp/`(SQLite)에 캐시합니다.
-- `0.10.3`은 최상위 패키지만 고정합니다. 하위 의존성은 업스트림의 `^` 범위 안에서 설치 시점 최신으로 풀립니다.
+- `0.10.11`은 최상위 패키지만 고정합니다. 하위 의존성은 업스트림의 `^` 범위 안에서 설치 시점 최신으로 풀립니다.
 
 ## 도구 (18개)
 

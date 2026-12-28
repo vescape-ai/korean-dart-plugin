@@ -2,7 +2,7 @@ This plugin wraps korean-dart-mcp (MIT) by Chris Ryu (chrisryugj).
 The plugin does not copy or modify upstream code. mcp.json runs the published
 npm package with npx at a pinned version.
 
-korean-dart-mcp@0.10.3
+korean-dart-mcp@0.10.11
 https://www.npmjs.com/package/korean-dart-mcp
 https://github.com/chrisryugj/korean-dart-mcp
 

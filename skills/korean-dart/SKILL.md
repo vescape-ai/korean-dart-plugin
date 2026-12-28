@@ -5,7 +5,7 @@ description: 한국 상장·비상장 회사의 DART 전자공시를 조회할 �
 
 # 한국 DART 전자공시
 
-이 스킬은 [`korean-dart-mcp@0.10.3`](https://github.com/chrisryugj/korean-dart-mcp)(MIT, Chris Ryu) 도구를 씁니다. 데이터는 금융감독원 OpenDART에서 옵니다. 이 플러그인은 금융감독원·OpenDART와 제휴하지 않았습니다.
+이 스킬은 [`korean-dart-mcp@0.10.11`](https://github.com/chrisryugj/korean-dart-mcp)(MIT, Chris Ryu) 도구를 씁니다. 데이터는 금융감독원 OpenDART에서 옵니다. 이 플러그인은 금융감독원·OpenDART와 제휴하지 않았습니다.
 
 ## 순서
 
