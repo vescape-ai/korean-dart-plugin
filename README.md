@@ -23,6 +23,38 @@
 2. 팀 마켓플레이스에서 GitHub URL로 이 저장소를 가져옵니다. `https://github.com/vescape-ai/korean-dart-plugin`
 3. **Plugins → Configure**에서 `DART_API_KEY`를 입력합니다.
 
+### Claude Code
+
+```text
+/plugin marketplace add vescape-ai/korean-dart-plugin
+/plugin install korean-dart@korean-dart-plugin
+```
+
+```bash
+claude plugin marketplace add vescape-ai/korean-dart-plugin
+claude plugin install korean-dart@korean-dart-plugin
+```
+
+플러그인을 활성화하면 Claude Code가 `DART_API_KEY` 입력을 요청하며, 값은 `sensitive: true`로 자격 증명 저장소(키체인)에 저장됩니다.
+
+### Codex CLI
+
+```bash
+codex plugin marketplace add vescape-ai/korean-dart-plugin
+codex plugin add korean-dart@korean-dart-plugin
+```
+
+Codex CLI 안에서 `/plugins`로 설치할 수도 있으며, 설치 후 새 세션을 시작합니다.
+
+> **Codex CLI 제한 사항:** 루트 `mcp.json`의 `${DART_API_KEY}`가 Codex에서 치환되지 않아 실제 OpenDART 호출 시 인증키 오류가 납니다. MCP 도구까지 쓰려면 저장소 클론 없이 본인 셸에 `DART_API_KEY`를 설정한 뒤 `~/.codex/config.toml`에 별도 이름으로 등록하세요.
+>
+> ```toml
+> [mcp_servers.korean-dart-local]
+> command = "npx"
+> args = ["-y", "korean-dart-mcp@0.10.11"]
+> env_vars = ["DART_API_KEY"]
+> ```
+
 ## 인증키
 
 기본값이나 공용 키는 없습니다. 쓰는 쪽(개인 또는 팀 관리자)이 직접 발급한 키를 넣습니다.
