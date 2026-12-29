@@ -23,6 +23,29 @@
 2. 팀 마켓플레이스에서 GitHub URL로 이 저장소를 가져옵니다. `https://github.com/vescape-ai/korean-dart-plugin`
 3. **Plugins → Configure**에서 `DART_API_KEY`를 입력합니다.
 
+### Claude Code
+
+```text
+/plugin marketplace add vescape-ai/korean-dart-plugin
+/plugin install korean-dart@korean-dart-plugin
+```
+
+```bash
+claude plugin marketplace add vescape-ai/korean-dart-plugin
+claude plugin install korean-dart@korean-dart-plugin
+```
+
+플러그인을 활성화하면 Claude Code가 `DART_API_KEY` 입력을 요청하며, 값은 `sensitive: true`로 자격 증명 저장소(키체인)에 저장됩니다.
+
+### Codex CLI
+
+```bash
+codex plugin marketplace add vescape-ai/korean-dart-plugin
+codex plugin add korean-dart@korean-dart-plugin
+```
+
+Codex CLI 안에서 `/plugins`로 설치할 수도 있으며, 설치 후 새 세션을 시작합니다. Codex를 띄우는 셸에서 `export DART_API_KEY=본인키`를 설정해 두면 번들 MCP 서버가 그 환경 변수를 읽어 자동으로 동작합니다.
+
 ## 인증키
 
 기본값이나 공용 키는 없습니다. 쓰는 쪽(개인 또는 팀 관리자)이 직접 발급한 키를 넣습니다.

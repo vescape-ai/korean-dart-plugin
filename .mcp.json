@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "korean-dart": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "korean-dart-mcp@0.10.11"
+      ],
+      "env": {
+        "DART_API_KEY": "${user_config.DART_API_KEY}"
+      }
+    }
+  }
+}
