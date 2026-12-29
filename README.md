@@ -44,16 +44,7 @@ codex plugin marketplace add vescape-ai/korean-dart-plugin
 codex plugin add korean-dart@korean-dart-plugin
 ```
 
-Codex CLI 안에서 `/plugins`로 설치할 수도 있으며, 설치 후 새 세션을 시작합니다.
-
-> **Codex CLI 제한 사항:** 루트 `mcp.json`의 `${DART_API_KEY}`가 Codex에서 치환되지 않아 실제 OpenDART 호출 시 인증키 오류가 납니다. MCP 도구까지 쓰려면 저장소 클론 없이 본인 셸에 `DART_API_KEY`를 설정한 뒤 `~/.codex/config.toml`에 별도 이름으로 등록하세요.
->
-> ```toml
-> [mcp_servers.korean-dart-local]
-> command = "npx"
-> args = ["-y", "korean-dart-mcp@0.10.11"]
-> env_vars = ["DART_API_KEY"]
-> ```
+Codex CLI 안에서 `/plugins`로 설치할 수도 있으며, 설치 후 새 세션을 시작합니다. Codex를 띄우는 셸에서 `export DART_API_KEY=본인키`를 설정해 두면 번들 MCP 서버가 그 환경 변수를 읽어 자동으로 동작합니다.
 
 ## 인증키
 

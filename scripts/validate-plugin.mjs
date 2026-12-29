@@ -25,6 +25,8 @@ export async function validateManifests() {
   const plugin = readJson("plugin.json");
   const mcp = readJson("mcp.json");
   const cursor = readJson(".cursor-plugin/plugin.json");
+  const codex = readJson(".codex-plugin/plugin.json");
+  const claudeMcp = readJson(".mcp.json");
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   const validatePlugin = ajv.compile(await loadSchema(PLUGIN_SCHEMA_URL));
   const validateMcp = ajv.compile(await loadSchema(MCP_SCHEMA_URL));
@@ -48,7 +50,10 @@ export async function validateManifests() {
   if (cursor.version !== plugin.version) {
     errors.push("cursor manifest version drifted from plugin.json");
   }
-  for (const text of [plugin.description, cursor.description]) {
+  if (codex.name !== plugin.name || codex.version !== plugin.version) {
+    errors.push(".codex-plugin/plugin.json name/version drifted from plugin.json");
+  }
+  for (const text of [plugin.description, cursor.description, codex.description]) {
     for (const word of ["chrisryugj/korean-dart-mcp", `${UPSTREAM_PACKAGE}@${UPSTREAM_VERSION}`, "MIT", "감싼", "제휴", "금융감독원", "OpenDART"]) {
       if (!text.includes(word)) {
         errors.push(`description missing ${word}`);
@@ -82,6 +87,31 @@ export async function validateManifests() {
   }
   if (JSON.stringify(server?.env) !== JSON.stringify({ DART_API_KEY: "${DART_API_KEY}" })) {
     errors.push("mcp env must pass only ${DART_API_KEY}");
+  }
+  const codexServers = Object.keys(codex.mcpServers ?? {});
+  if (JSON.stringify(codexServers) !== JSON.stringify(["korean-dart"])) {
+    errors.push(`.codex-plugin/plugin.json must declare exactly one server "korean-dart", got ${codexServers.join(",")}`);
+  }
+  const codexServer = codex.mcpServers?.["korean-dart"];
+  if (codexServer?.command !== "npx") {
+    errors.push(".codex-plugin/plugin.json mcp server command must be npx");
+  }
+  if (JSON.stringify(codexServer?.args) !== JSON.stringify(["-y", `${UPSTREAM_PACKAGE}@${UPSTREAM_VERSION}`])) {
+    errors.push(`.codex-plugin/plugin.json mcp args must pin ${UPSTREAM_PACKAGE}@${UPSTREAM_VERSION}`);
+  }
+  if (JSON.stringify(codexServer?.env_vars) !== JSON.stringify(["DART_API_KEY"])) {
+    errors.push('.codex-plugin/plugin.json mcp env_vars must be ["DART_API_KEY"]');
+  }
+  const claudeServers = Object.keys(claudeMcp.mcpServers ?? {});
+  if (JSON.stringify(claudeServers) !== JSON.stringify(["korean-dart"])) {
+    errors.push(`.mcp.json must declare exactly one server "korean-dart", got ${claudeServers.join(",")}`);
+  }
+  const claudeServer = claudeMcp.mcpServers?.["korean-dart"];
+  if (claudeServer?.command !== "npx") {
+    errors.push(".mcp.json mcp server command must be npx");
+  }
+  if (JSON.stringify(claudeServer?.args) !== JSON.stringify(["-y", `${UPSTREAM_PACKAGE}@${UPSTREAM_VERSION}`])) {
+    errors.push(`.mcp.json mcp args must pin ${UPSTREAM_PACKAGE}@${UPSTREAM_VERSION}`);
   }
   return errors;
 }
